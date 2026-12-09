@@ -1,6 +1,6 @@
 'use strict';
 
-// Rack Line Sorter
+// Rack Sorter
 //
 // Takes a pasted list of space-separated lines, groups them by one column,
 // and lets you tick each line off. Everything is kept in this browser only.

@@ -1,4 +1,4 @@
-# Rack Line Sorter
+# Rack Sorter
 
 Paste a list of space-separated lines, pick the column to group by (for example the
 one holding `f09`), then work through the grouped list rack by rack, ticking lines
