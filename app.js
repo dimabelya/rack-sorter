@@ -25,6 +25,10 @@ const SAMPLE = [
 // grouped the way the example is meant to be read.
 const SAMPLE_GROUP_COLUMN = 6;
 
+// The example also opens filtered to the "f09" group, so the first view is
+// one tidy group instead of the whole list.
+const SAMPLE_FILTER = 'f09';
+
 // Group name used for lines that are too short to have the chosen column.
 const MISSING = '(no value)';
 
@@ -82,7 +86,7 @@ function loadState() {
     text: SAMPLE,
     groupBy: SAMPLE_GROUP_COLUMN,
     sortBy: null,
-    filter: '',
+    filter: SAMPLE_FILTER,
     done: new Set(),
     notes: new Map(),
     colors: new Map(),
@@ -729,6 +733,9 @@ el.clear.addEventListener('click', () => {
 
   state.text = '';
   el.text.value = '';
+  // Drop the filter too, so it cannot hide the groups of the next paste.
+  state.filter = '';
+  el.filter.value = '';
   clearTimeout(typingTimer);
   saveState();
   render();
@@ -743,6 +750,8 @@ el.example.addEventListener('click', () => {
   el.text.value = SAMPLE;
   state.groupBy = SAMPLE_GROUP_COLUMN;
   state.sortBy = null;
+  state.filter = SAMPLE_FILTER;
+  el.filter.value = SAMPLE_FILTER;
   clearTimeout(typingTimer);
   saveState();
   render();
